@@ -244,7 +244,8 @@ body {
   padding: 8px 12px;
   text-align: center;
 }
-.board-congrats { font-size: 11.5px; color: rgba(201,146,10,.6); font-style: italic; letter-spacing: .5px; }
+.board-congrats { font-size: 11.5px; color: rgba(201,146,10,.85); font-style: normal; letter-spacing: .3px; }
+.board-note { font-size: 11.5px; color: rgba(201,146,10,.85); margin-top: 5px; letter-spacing: .3px; }
 
 /* 하단 금줄 */
 .stripe-bottom {
@@ -317,21 +318,22 @@ body {
 <script>
 const EMOTICONS = [
   { title: '겉과 속이 다른 햄뚜따',         date: '07.23', year: '2026', shopUrl: 'https://e.kakao.com/t/its-different-on-the-inside-and-out?t_obj=search' },
+  { title: '네모네모 일상 다꾸스티커',        date: '09.03', year: '2026', shopUrl: 'https://e.kakao.com/t/squaresquare-dailydecoration-sticker?t_obj=search' },
   { title: '도파민덩어리 되고 sheep.은 양',  date: '09.15', year: '2026', shopUrl: 'https://e.kakao.com/t/dopamine-sheep?t_obj=search' },
   { title: '차원이 다른 고냥',               date: '09.17', year: '2026', shopUrl: 'https://e.kakao.com/t/a-whole-different-dimension?t_obj=search' },
-  { title: '',                               date: '09.17', year: '2026', shopUrl: '' },
-  { title: '',                               date: '09.30', year: '2026', shopUrl: '' },
-  { title: '',                               date: '09.30', year: '2026', shopUrl: '' },
-  { title: '',                               date: '10.08', year: '2026', shopUrl: '' },
+  { title: '채채님',                          date: '09.17', year: '2026', shopUrl: '' },
+  { title: '잼컨 찾끼',                       date: '09.30', year: '2026', shopUrl: 'https://e.kakao.com/t/jamcon-hunter-bunny?t_obj=search' },
+  { title: '식빵님',                          date: '09.30', year: '2026', shopUrl: '' },
+  { title: '얄루님',                          date: '10.08', year: '2026', shopUrl: '' },
   { title: '펄럭펄Luck 스카이배너 만들기',   date: '10.08', year: '2026', shopUrl: '' },
-  { title: '',                               date: '10.08', year: '2026', shopUrl: '' },
-  { title: '',                               date: '10.08', year: '2026', shopUrl: '' },
+  { title: '진진님',                          date: '10.08', year: '2026', shopUrl: '' },
+  { title: '무해한 수닮의 하루',             date: '10.08', year: '2026', shopUrl: 'https://e.kakao.com/t/just-sudam-being-sudam?t_obj=search' },
   { title: '물범탱이',                       date: '10.15', year: '2026', shopUrl: '' },
-  { title: '',                               date: '10.22', year: '2026', shopUrl: '' },
+  { title: '얄루님',                          date: '10.22', year: '2026', shopUrl: '' },
   { title: '해피해피 미니텃밭',             date: '10.22', year: '2026', shopUrl: '' },
   { title: '방정맞개',                       date: '10.22', year: '2026', shopUrl: '' },
   { title: '병맛둘기',                       date: '10.29', year: '2026', shopUrl: '' },
-  { title: '',                               date: '10.29', year: '2026', shopUrl: '' },
+  { title: '좡이님',                          date: '10.29', year: '2026', shopUrl: '' },
 ];
 
 function render(filter) {
@@ -364,7 +366,10 @@ function render(filter) {
               <div class="board-title-lbl">${y} 이모팁스 승인작 명단</div>
             </div>
             <div class="name-grid">${entries}</div>
-            <div class="board-foot"><span class="board-congrats">진심으로 승인을 축하합니다!</span></div>
+            <div class="board-foot">
+              <span class="board-congrats">진심으로 승인을 축하합니다!</span>
+              <p class="board-note">※ 날짜는 카카오 승인일 기준이며, 실제 출시일과 다를 수 있습니다.</p>
+            </div>
           </div>
         </div>
       </div>`;
