@@ -224,6 +224,7 @@ body {
 .e-placeholder { color: rgba(120,80,10,.4); font-style: normal; }
 .e-title { font-size: clamp(13px,2.8vw,15px); font-weight: 500; color: #5c3a10; line-height: 1.3; text-align: center; flex: 1; }
 .entry.live .e-title { color: #5c3a10; }
+.md-pick { display: inline-block; margin-right: 5px; padding: 2px 5px; border-radius: 4px; background: #a86b68; color: #fff; font-size: 11px; font-weight: 800; white-space: nowrap; }
 .e-creator { display: none; }
 .e-live {
   position: absolute; right: 14px;
@@ -324,16 +325,18 @@ const EMOTICONS = [
   { title: '채채님',                          date: '09.17', year: '2026', shopUrl: '' },
   { title: '잼컨 찾끼',                       date: '09.30', year: '2026', shopUrl: 'https://e.kakao.com/t/jamcon-hunter-bunny?t_obj=search' },
   { title: '식빵님',                          date: '09.30', year: '2026', shopUrl: '' },
-  { title: '얄루님',                          date: '10.08', year: '2026', shopUrl: '' },
+  { title: 'B도덕',                          date: '10.08', year: '2026', shopUrl: 'https://e.kakao.com/t/unmoral-duck?t_obj=creator_item' },
   { title: '펄럭펄Luck 스카이배너 만들기',   date: '10.08', year: '2026', shopUrl: '' },
   { title: '진진님',                          date: '10.08', year: '2026', shopUrl: '' },
   { title: '무해한 수닮의 하루',             date: '10.08', year: '2026', shopUrl: 'https://e.kakao.com/t/just-sudam-being-sudam?t_obj=search' },
   { title: '물범탱이',                       date: '10.15', year: '2026', shopUrl: '' },
-  { title: '얄루님',                          date: '10.22', year: '2026', shopUrl: '' },
+  { title: '콰쥑.물어리쥑쥑',                date: '10.22', year: '2026', shopUrl: '' },
   { title: '해피해피 미니텃밭',             date: '10.22', year: '2026', shopUrl: '' },
-  { title: '방정맞개',                       date: '10.22', year: '2026', shopUrl: '' },
+  { title: '방정맞개',                       date: '10.22', year: '2026', shopUrl: 'https://e.kakao.com/t/hyperactive-dog?t_ch=mac_optionlayer&t_obj=mac_optionlayer&referer=mac_optionlayer' },
   { title: '병맛둘기',                       date: '10.29', year: '2026', shopUrl: '' },
   { title: '좡이님',                          date: '10.29', year: '2026', shopUrl: '' },
+  { title: '싸움은 기ㅅㅐ!!!!!!',             date: '11.26', year: '2026', shopUrl: '', mdPick: true },
+  { title: '소담소담 브런치',                 date: '11.29', year: '2026', shopUrl: '' },
 ];
 
 function render(filter) {
@@ -353,7 +356,7 @@ function render(filter) {
         ? `<a class="e-live" href="${e.shopUrl}" target="_blank" rel="noreferrer">보러가기</a>`
         : '';
       const displayTitle = e.title
-        ? `<span class="e-title">&lt;${e.title}&gt;</span>`
+        ? `<span class="e-title">${e.mdPick ? '<span class="md-pick">MD PICK</span>' : ''}&lt;${e.title}&gt;</span>`
         : `<span class="e-title e-placeholder">&lt;제목은 출시 후 기재&gt;</span>`;
       const inner = `<span class="e-year">${e.date}</span>${displayTitle}${badge}`;
       return `<div class="${cls}">${inner}</div>`;
@@ -367,7 +370,7 @@ function render(filter) {
             </div>
             <div class="name-grid">${entries}</div>
             <div class="board-foot">
-              <span class="board-congrats">진심으로 승인을 축하합니다!</span>
+              <span class="board-congrats">승인을 축하합니다!</span>
               <p class="board-note">※ 날짜는 카카오 승인일 기준이며, 실제 출시일과 다를 수 있습니다.</p>
             </div>
           </div>
