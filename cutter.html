@@ -88,7 +88,7 @@
     right: 16px;
     bottom: -42px;
     font-size: 150px;
-    font-weight: 800;
+    font-weight: 700;
     color: rgba(11,139,255,0.08);
     transform: rotate(-10deg);
   }
@@ -252,7 +252,7 @@
     color: #6b5010;
     padding: 11px 12px;
     font-size: 14px;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.5;
     word-break: keep-all;
   }
@@ -265,7 +265,7 @@
   }
 
   .save-panel .buttons {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .template-buttons {
@@ -285,7 +285,7 @@
     color: #fff;
     background: var(--ink);
     font-size: 14px;
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
     transition: 0.12s ease;
   }
@@ -362,7 +362,7 @@
     text-align: center;
     color: var(--muted);
     font-size: 14px;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.55;
     word-break: keep-all;
   }
@@ -406,7 +406,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1;
     top: 5px;
     left: 5px;
@@ -435,7 +435,7 @@
     border: 0;
     background: rgba(255,255,255,0.9);
     color: var(--ink);
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
   }
 
@@ -502,6 +502,9 @@
   input, textarea, select { font-size: 14px !important; font-weight: 400 !important; color: #c0c0c8 !important; }
   input::placeholder, textarea::placeholder { color: #c0c0c8 !important; }
   .notice { color: #666; }
+  button, .btn, a.e-live, .action-link, .export-jpg-btn, .btn-nav, .guide-card-link, .card-arrow span, .badge-soon { font-weight: 600 !important; }
+  .empty-board { font-weight: 400 !important; }
+  strong, b { font-weight: 600; }
 </style>
 </head>
 <body>
@@ -511,11 +514,10 @@
     <div class="top-title">이모티콘 한 판 컷팅기</div>
     <span class="back" aria-hidden="true" style="visibility:hidden"></span>
   </div>
-  <div class="privacy" style="text-align:center;margin:-8px 0 14px">🔒 이미지는 서버로 보내지 않고 브라우저 안에서만 처리돼요</div>
 
   <section class="hero">
     <h1>이모티콘 한 판 컷팅기</h1>
-    <p>멈춰있는 이모티콘 한판 이미지를 올리면 일반 360×360 또는 미니 180×180 컷으로 잘라줘요. 잘린 컷은 드래그해서 순서를 바꾼 뒤, 제출용 개수만 저장할 수 있어요.</p>
+    <p>멈춰있는 이모티콘 한판 이미지를 올리면 일반 360×360 또는 미니 180×180 컷으로 잘라줘요. 잘린 컷은 드래그해서 순서를 바꾼 뒤, 제출용 개수만 저장할 수 있어요. 🔒 이미지는 서버로 보내지 않고 브라우저 안에서만 처리돼요</p>
   </section>
 
   <section class="workflow" aria-label="작업 순서">
