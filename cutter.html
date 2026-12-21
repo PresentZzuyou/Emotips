@@ -465,6 +465,32 @@
     .order-buttons { max-width: none; margin: 0 0 10px; }
     .template-buttons { grid-template-columns: 1fr; }
   }
+
+  /* ── 입체감(엠보싱) 카드 스타일 ── */
+  .hero, .panel, .workflow, .mode, .notice, .upload-warning {
+    border: 1px solid #eef0f6;
+    box-shadow: 0 1px 2px rgba(35,24,21,.04),
+                0 6px 14px rgba(35,24,21,.06),
+                0 14px 30px rgba(11,139,255,.10);
+  }
+  .hero, .panel { border-radius: 20px; }
+  .workflow { background: #fff; border-radius: 18px; }
+  .notice { background: #fff; }
+  .upload-warning { border-color: #f1e6a8; box-shadow: 0 1px 2px rgba(35,24,21,.04), 0 6px 14px rgba(35,24,21,.06); }
+  .mode:hover { box-shadow: 0 2px 4px rgba(35,24,21,.05), 0 10px 22px rgba(35,24,21,.08), 0 16px 32px rgba(11,139,255,.16); }
+  .mode.active { background: #f6faff; border-color: var(--blue); }
+  .drop { border: none; background: #fff;
+    box-shadow: inset 0 2px 6px rgba(35,24,21,.06), inset 0 -1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(35,24,21,.04); }
+  .drop:hover { background: #f6faff; }
+  .btn { box-shadow: 0 1px 2px rgba(35,24,21,.08), 0 6px 14px rgba(35,24,21,.12); }
+  .btn.primary { box-shadow: 0 1px 2px rgba(35,24,21,.08), 0 6px 14px rgba(11,139,255,.30); }
+  .btn.green { box-shadow: 0 1px 2px rgba(35,24,21,.08), 0 6px 14px rgba(0,169,105,.28); }
+  .btn.red { box-shadow: 0 1px 2px rgba(35,24,21,.08), 0 6px 14px rgba(232,76,61,.28); }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 2px 4px rgba(35,24,21,.2); }
+  .btn:disabled { box-shadow: none; }
+  .board { background: #f6f7fa; border: none; box-shadow: inset 0 2px 8px rgba(35,24,21,.06); }
+  .tile { border: 1px solid #eef0f6; box-shadow: 0 1px 2px rgba(35,24,21,.05), 0 4px 10px rgba(35,24,21,.08); }
 </style>
 </head>
 <body>

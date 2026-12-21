@@ -871,6 +871,48 @@ body {
   .mm-node .mm-label { font-size: 10px; }
   .mm-center { width: 48px; height: 48px; font-size: 17px; }
 }
+
+/* ── 입체감(엠보싱) 카드 스타일 ── */
+.example-box, .guide-card, .persona-example, .info-card, .mm-node, .ment-type-btn {
+  background: #fff;
+  border: 1px solid #eef0f6;
+  box-shadow: 0 1px 2px rgba(35,24,21,.04),
+              0 6px 14px rgba(35,24,21,.06),
+              0 14px 30px rgba(11,139,255,.10);
+}
+.info-card { border-left: 3px solid var(--blue); border-radius: 0 14px 14px 0; background: #fff; color: #2a5080; }
+.example-box, .guide-card { border-radius: 18px; }
+.mm-node:hover, .ment-type-btn:hover {
+  border-color: #cfe5ff;
+  box-shadow: 0 2px 4px rgba(35,24,21,.05), 0 10px 22px rgba(35,24,21,.08), 0 18px 36px rgba(11,139,255,.18);
+}
+.mm-node.filled, .ment-type-btn.active {
+  background: #f6faff; border-color: var(--blue);
+}
+.form-input, .form-textarea, .ment-input {
+  border: 1px solid #eef0f6;
+  box-shadow: 0 1px 2px rgba(35,24,21,.04), 0 4px 10px rgba(35,24,21,.05);
+}
+.form-input:focus, .form-textarea:focus, .ment-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(11,139,255,.12), 0 4px 10px rgba(35,24,21,.05);
+}
+.chip { background: #fff; border: 1px solid #eef0f6; box-shadow: 0 1px 2px rgba(35,24,21,.04), 0 3px 8px rgba(35,24,21,.06); }
+.chip.selected { background: var(--blue); border-color: var(--blue); box-shadow: 0 3px 10px rgba(11,139,255,.35); }
+.export-jpg-btn {
+  border: none;
+  background: var(--yellow);
+  color: var(--dark);
+  box-shadow: 0 1px 2px rgba(35,24,21,.06), 0 6px 14px rgba(35,24,21,.10), 0 10px 22px rgba(11,139,255,.14);
+}
+.export-jpg-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(35,24,21,.08), 0 10px 20px rgba(35,24,21,.12), 0 16px 30px rgba(11,139,255,.20);
+}
+.export-jpg-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(35,24,21,.15);
+}
 </style>
 </head>
 <body>
