@@ -459,6 +459,31 @@
     .card-title { font-size: 15px; }
     .card-desc { font-size: 11.5px; }
   }
+
+  /* 입체감 카드: 흰 배경 + 부드러운 그림자, 색은 버튼에만 */
+  .cards .card,
+  .cards .card[data-tone],
+  .cards .card[data-tone="b"] {
+    background: #fff !important;
+    color: #231815 !important;
+    border: 1px solid #eef0f6;
+    box-shadow: 0 1px 2px rgba(35,24,21,.04),
+                0 6px 14px rgba(35,24,21,.06),
+                0 14px 30px rgba(11,139,255,.12);
+  }
+  .cards .card::before { content: none !important; display: none !important; }
+  .cards .card .card-title { color: #231815 !important; text-shadow: none !important; }
+  .cards .card .card-desc { color: #6f6b69 !important; text-shadow: none !important; }
+  .cards .card .card-arrow span { background: #0b8bff !important; color: #fff !important; }
+  .cards .card[data-tone="b"] .card-arrow span { background: #faff32 !important; color: #231815 !important; }
+  @media (hover: hover) {
+    .cards .card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 2px 4px rgba(35,24,21,.05),
+                  0 12px 24px rgba(35,24,21,.08),
+                  0 22px 44px rgba(11,139,255,.20);
+    }
+  }
 </style>
 </head>
 <body>
