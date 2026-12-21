@@ -216,7 +216,7 @@ body {
 }
 .entry {
   display: flex; flex-direction: row; align-items: center; justify-content: center;
-  padding: 12px 16px;
+  padding: 12px 84px;
   border-bottom: 1.5px solid rgba(160,110,20,.35);
   text-decoration: none;
   color: inherit;
@@ -231,7 +231,7 @@ body {
   letter-spacing: .5px;
 }
 .e-placeholder { color: rgba(120,80,10,.4); font-style: normal; }
-.e-title { font-size: clamp(13px,2.8vw,15px); font-weight: 500; color: #5c3a10; line-height: 1.3; text-align: center; flex: 1; }
+.e-title { font-size: clamp(13px,2.8vw,15px); font-weight: 500; color: #5c3a10; line-height: 1.3; text-align: center; flex: 1; word-break: keep-all; overflow-wrap: break-word; }
 .entry.live .e-title { color: #5c3a10; }
 .md-pick { display: inline-block; margin-right: 5px; padding: 2px 5px; border-radius: 4px; background: #a86b68; color: #fff; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .e-creator { display: none; }
@@ -266,8 +266,12 @@ body {
 }
 
 @media (max-width: 480px) {
-  .name-grid { grid-template-columns: 1fr; padding: 6px 4px 8px; }
-  .boards { padding: 16px 10px 0; }
+  .name-grid { grid-template-columns: 1fr; padding: 4px 2px 6px; }
+  .boards { padding: 14px 4px 0; }
+  .entry { padding: 12px 74px; }
+  .e-year { left: 6px; }
+  .e-live { right: 6px; }
+  .board-frame { padding: 3px; }
 }
 </style>
 </head>
@@ -365,7 +369,7 @@ function render(filter) {
         ? `<a class="e-live" href="${e.shopUrl}" target="_blank" rel="noreferrer">보러가기</a>`
         : '';
       const displayTitle = e.title
-        ? `<span class="e-title">${e.mdPick ? '<span class="md-pick">MD PICK</span>' : ''}&lt;${e.title}&gt;</span>`
+        ? `<span class="e-title">${e.mdPick ? '<span class="md-pick">MD PICK</span>' : ''}&lt;${e.title}&#8288;&gt;</span>`
         : `<span class="e-title e-placeholder">&lt;제목은 출시 후 기재&gt;</span>`;
       const inner = `<span class="e-year">${e.date}</span>${displayTitle}${badge}`;
       return `<div class="${cls}">${inner}</div>`;
