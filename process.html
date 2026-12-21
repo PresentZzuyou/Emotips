@@ -225,7 +225,7 @@ body {
 }
 .chip-empty {
   font-size: 14px;
-  color: #bbb;
+  color: #c0c0c8;
   font-style: italic;
 }
 
@@ -317,7 +317,7 @@ body {
 .example-box-title {
   font-size: 14px;
   font-weight: 700;
-  color: var(--sub);
+  color: #231815;
   letter-spacing: 0.5px;
   margin-bottom: 10px;
 }
@@ -435,16 +435,16 @@ body {
   color: var(--dark);
 }
 .persona-label {
-  color: #0070d6;
+  color: #666;
   font-weight: 700;
 }
 .persona-value {
-  color: #1f3550;
+  color: #231815;
   font-weight: 400;
   word-break: keep-all;
 }
 .persona-value.empty {
-  color: #9ab4cc;
+  color: #c0c0c8;
   font-style: italic;
   font-weight: 400;
 }
@@ -503,7 +503,7 @@ body {
   padding: 14px 16px;
   margin-bottom: 14px;
   font-size: 14px;
-  color: #2a5080;
+  color: var(--dark);
   line-height: 1.65;
   word-break: keep-all;
 }
@@ -882,7 +882,7 @@ body {
               0 6px 14px rgba(35,24,21,.06),
               0 14px 30px rgba(11,139,255,.10);
 }
-.info-card { border-left: 3px solid var(--blue); border-radius: 0 14px 14px 0; background: #fff; color: #2a5080; }
+.info-card { border-left: 3px solid var(--blue); border-radius: 0 14px 14px 0; background: #fff; color: var(--dark); }
 .example-box, .guide-card { border-radius: 18px; }
 .mm-node:hover, .ment-type-btn:hover {
   border-color: #cfe5ff;
@@ -919,6 +919,18 @@ body {
   /* 본문 기본 굵기 300 */
   body { font-weight: 400; }
   .mm-modal-cancel { color: var(--sub); }
+  .mm-node, .mm-node .mm-label, .mm-node .mm-value { font-weight: 400; }
+  .info-card strong, .info-card em { color: var(--dark); }
+  input, textarea, select { font-size: 14px !important; font-weight: 400 !important; color: #c0c0c8 !important; }
+  input::placeholder, textarea::placeholder { color: #c0c0c8 !important; }
+  .mm-node .mm-label { color: #c0c0c8; }
+  .mm-node.filled .mm-label { color: #666; }
+  .mm-node .mm-value { color: #231815; }
+  .step-desc, .substep-desc, .guide-card-desc { color: #231815; }
+  .guide-card-title, .example-box-title { font-size: 17px; font-weight: 600; letter-spacing: -0.4px; }
+  /* 본문 색 통일: 컷팅기 기준 #666 */
+  .step-desc, .substep-desc, .guide-card-desc, .info-card, .info-card strong, .info-card em, .example-list li, .title-example-list li, .persona-value, .title-example-name { color: #666; }
+  .persona-value.empty { color: #c0c0c8; }
 </style>
 </head>
 <body>
@@ -1052,7 +1064,7 @@ body {
     </div>
 
     <div style="margin: -8px 0 20px;">
-      <div style="font-size:14px; font-weight:600; color:var(--sub); margin-bottom:8px;">선택된 키워드</div>
+      <div style="font-size:14px; font-weight:600; color:var(--dark); margin-bottom:8px;">선택된 키워드</div>
       <div class="keyword-chips" id="selectedKeywordsDisplay">
         <span class="chip-empty">STEP 3에서 키워드를 선택해주세요</span>
       </div>
