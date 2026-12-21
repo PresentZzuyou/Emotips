@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>이모팁스</title>
@@ -11,7 +13,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     background: #fff;
     min-height: 100vh;
     display: flex;
@@ -43,9 +45,9 @@
     display: flex;
     align-items: center;
     gap: 5px;
-    color: #888;
+    color: #666;
     text-decoration: none;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     white-space: nowrap;
     transition: color 0.2s;
@@ -75,7 +77,7 @@
   }
 
   .site-sub {
-    font-size: 13px;
+    font-size: 14px;
     color: #231815;
     opacity: 0.65;
     font-weight: 400;
@@ -100,15 +102,15 @@
       height: 86px;
       border-radius: 24px;
     }
-    .site-name { font-size: 29px; }
+    .site-name { font-size: 32px; }
     .site-sub {
-      font-size: 13px;
+      font-size: 14px;
       text-align: center;
       line-height: 1.45;
       word-break: keep-all;
     }
     .social-links { gap: 10px; }
-    .insta-link, .kakao-link { font-size: 13px; }
+    .insta-link, .kakao-link { font-size: 14px; }
     .insta-link svg, .kakao-link svg {
       width: 18px;
       height: 18px;
@@ -122,8 +124,8 @@
       padding: 22px 18px 18px;
       border-radius: 18px;
     }
-    .card-title { font-size: 15px; }
-    .card-desc { font-size: 13px; }
+    .card-title { font-size: 14px; }
+    .card-desc { font-size: 14px; }
   }
   /* 태블릿: 2열 */
   @media (min-width: 481px) and (max-width: 767px) {
@@ -321,7 +323,7 @@
   .card.hall-card .card-desc { color: rgba(255,255,255,.65); }
   .card.hall-card .card-arrow span {
     background: #f5c518;
-    color: #1a1a1a;
+    color: #231815;
   }
 
   /* 바둑판식 색상: 파랑 배경/노랑 버튼 ↔ 노랑 배경/파랑 버튼 */
@@ -347,7 +349,7 @@
   }
 
   .card-emoji {
-    font-size: 36px;
+    font-size: 36.0px;
     margin-bottom: 10px;
     display: block;
     animation: bounce 2.2s ease-in-out infinite;
@@ -359,7 +361,7 @@
   .card:nth-child(5) .card-emoji { animation-delay: 1s; }
 
   .card-title {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     color: #fff;
     letter-spacing: -0.4px;
@@ -370,7 +372,7 @@
   }
 
   .card-desc {
-    font-size: 13px;
+    font-size: 14px;
     color: rgba(255,255,255,0.88);
     font-weight: 400;
     line-height: 1.55;
@@ -390,7 +392,7 @@
     border: none;
     border-radius: 50px;
     padding: 5px 12px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     color: #fff;
     letter-spacing: 0.3px;
@@ -401,7 +403,7 @@
     display: inline-block;
     background: rgba(255,255,255,0.3);
     color: #fff;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
     padding: 2px 7px;
     border-radius: 20px;
@@ -413,7 +415,7 @@
   /* 푸터 */
   .footer {
     margin-top: 40px;
-    font-size: 13px;
+    font-size: 14px;
     color: rgba(35,24,21,0.45);
     font-weight: 400;
     text-align: center;
@@ -439,9 +441,9 @@
       height: 86px;
       border-radius: 24px;
     }
-    .site-name { font-size: 29px; }
+    .site-name { font-size: 32px; }
     .site-sub {
-      font-size: 13px;
+      font-size: 14px;
       text-align: center;
       line-height: 1.45;
       word-break: keep-all;
@@ -455,8 +457,8 @@
       padding: 22px 18px 18px;
       border-radius: 18px;
     }
-    .card-title { font-size: 15px; }
-    .card-desc { font-size: 13px; }
+    .card-title { font-size: 14px; }
+    .card-desc { font-size: 14px; }
   }
 
   /* 입체감 카드: 흰 배경 + 부드러운 그림자, 색은 버튼에만 */
@@ -472,7 +474,7 @@
   }
   .cards .card::before { content: none !important; display: none !important; }
   .cards .card .card-title { color: #231815 !important; text-shadow: none !important; }
-  .cards .card .card-desc { color: #6f6b69 !important; text-shadow: none !important; }
+  .cards .card .card-desc { color: #666 !important; text-shadow: none !important; }
   .cards .card .card-arrow span { background: #0b8bff !important; color: #fff !important; }
   .cards .card[data-tone="b"] .card-arrow span { background: #faff32 !important; color: #231815 !important; }
   @media (hover: hover) {
@@ -499,9 +501,9 @@
     }
     .cards .card .card-emoji {
       grid-column: 2; grid-row: 1 / 3;
-      margin: 0; font-size: 44px; line-height: 1;
+      margin: 0; font-size: 44.0px; line-height: 1;
     }
-    .cards .card .card-title { grid-column: 1; grid-row: 1; font-size: 19px; margin-bottom: 6px; }
+    .cards .card .card-title { grid-column: 1; grid-row: 1; font-size: 17px; margin-bottom: 6px; }
     .cards .card .card-desc { grid-column: 1; grid-row: 2; }
     .cards .card .card-arrow { grid-column: 1 / -1; grid-row: 3; margin-top: 14px; justify-content: flex-start; }
   }

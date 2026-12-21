@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>승인의전당 — 이모팁스</title>
@@ -16,7 +18,7 @@
 }
 
 body {
-  font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   background: #080604;
   color: #fff;
   min-height: 100vh;
@@ -65,14 +67,14 @@ body {
   transition: all .18s; flex-shrink: 0;
 }
 .fab-home:hover { background: var(--gold); border-color: var(--gold); color: #000; }
-.nav-title { font-size: 17px; font-weight: 700; color: var(--gold2); letter-spacing: 1px; }
+.nav-title { font-size: 17px; font-weight: 600; color: var(--gold2); letter-spacing: 1px; }
 .year-select {
   appearance: none; -webkit-appearance: none;
   padding: 6px 26px 6px 11px;
   border-radius: 16px;
   border: 1px solid rgba(201,146,10,.45);
   background: rgba(201,146,10,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23e8b020' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 8px center;
-  font-size: 13px; font-weight: 600; color: var(--gold3); font-family: inherit;
+  font-size: 14px; font-weight: 600; color: var(--gold3); font-family: inherit;
   cursor: pointer; outline: none;
 }
 .year-select option { background: #140f00; color: #fff; }
@@ -123,9 +125,9 @@ body {
   color: var(--gold2); animation: tw 2.2s ease-in-out infinite;
   text-shadow: 0 0 10px var(--gold);
 }
-.stars-row span:nth-child(1),.stars-row span:nth-child(5){ font-size: 13px; animation-delay:.5s }
-.stars-row span:nth-child(2),.stars-row span:nth-child(4){ font-size: 18px; animation-delay:.25s }
-.stars-row span:nth-child(3){ font-size: 24px; animation-delay: 0s }
+.stars-row span:nth-child(1),.stars-row span:nth-child(5){ font-size: 14px; animation-delay:.5s }
+.stars-row span:nth-child(2),.stars-row span:nth-child(4){ font-size: 17px; animation-delay:.25s }
+.stars-row span:nth-child(3){ font-size: 22px; animation-delay: 0s }
 @keyframes tw { 0%,100%{opacity:.65;transform:scale(.95)} 50%{opacity:1;transform:scale(1)} }
 
 .medal-row {
@@ -153,7 +155,7 @@ body {
   letter-spacing: -.3px; margin-bottom: 7px;
 }
 .hero-sub {
-  font-size: clamp(13px,2.8vw,15px); font-weight: 400;
+  font-size: 14px; font-weight: 400;
   color: rgba(245,208,96,.75); letter-spacing: -.3px;
 }
 
@@ -193,16 +195,16 @@ body {
 }
 .board-head::before, .board-head::after {
   content: '◆'; position: absolute; top: 50%; transform: translateY(-50%);
-  color: var(--gold); font-size: 13px; opacity: .6;
+  color: var(--gold); font-size: 14px; opacity: .6;
 }
 .board-head::before { left: 12px; }
 .board-head::after  { right: 12px; }
 .board-year-lbl {
-  font-size: 13px; font-weight: 800; letter-spacing: 4px;
+  font-size: 14px; font-weight: 800; letter-spacing: 4px;
   color: var(--gold); opacity: .6; margin-bottom: 3px;
 }
 .board-title-lbl {
-  font-size: clamp(13px,3.2vw,17px); font-weight: 700;
+  font-size: 17px; font-weight: 600;
   color: var(--gold3); letter-spacing: 2.5px;
 }
 
@@ -227,17 +229,17 @@ body {
 .entry:last-child { border-bottom: none; }
 .e-year {
   position: absolute; left: 14px;
-  font-size: 13px; font-weight: 400; color: rgba(120,80,10,.45);
+  font-size: 14px; font-weight: 400; color: rgba(120,80,10,.45);
   letter-spacing: .5px;
 }
 .e-placeholder { color: rgba(120,80,10,.4); font-style: normal; }
-.e-title { font-size: clamp(13px,2.8vw,15px); font-weight: 400; color: #5c3a10; line-height: 1.3; text-align: center; flex: 1; word-break: keep-all; overflow-wrap: break-word; }
+.e-title { font-size: 14px; font-weight: 400; color: #5c3a10; line-height: 1.3; text-align: center; flex: 1; word-break: keep-all; overflow-wrap: break-word; }
 .entry.live .e-title { color: #5c3a10; }
-.md-pick { display: inline-block; margin-right: 5px; padding: 2px 5px; border-radius: 4px; background: #a86b68; color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.md-pick { display: inline-block; margin-right: 5px; padding: 2px 5px; border-radius: 4px; background: #a86b68; color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; }
 .e-creator { display: none; }
 .e-live {
   position: absolute; right: 14px;
-  font-size: 13px; font-weight: 800;
+  font-size: 14px; font-weight: 800;
   color: #fff; background: var(--gold);
   padding: 3px 9px; border-radius: 12px;
   opacity: .95; letter-spacing: .3px;
@@ -254,8 +256,8 @@ body {
   padding: 8px 12px;
   text-align: center;
 }
-.board-congrats { font-size: 13px; color: rgba(201,146,10,.85); font-style: normal; letter-spacing: .3px; }
-.board-note { font-size: 13px; color: rgba(201,146,10,.85); margin-top: 5px; letter-spacing: .3px; }
+.board-congrats { font-size: 14px; color: rgba(201,146,10,.85); font-style: normal; letter-spacing: .3px; }
+.board-note { font-size: 14px; color: rgba(201,146,10,.85); margin-top: 5px; letter-spacing: .3px; }
 
 /* 하단 금줄 */
 .stripe-bottom {
@@ -373,7 +375,7 @@ function render(filter) {
         ? `<a class="e-live" href="${e.shopUrl}" target="_blank" rel="noreferrer">보러가기</a>`
         : '';
       const displayTitle = e.title
-        ? `<span class="e-title">${e.mdPick ? '<span class="md-pick">MD PICK</span>' : ''}&lt;${e.title}&#8288;&gt;</span>`
+        ? `<span class="e-title">${e.mdPick ? '<span class="md-pick">MD</span>' : ''}&lt;${e.title}&#8288;&gt;</span>`
         : `<span class="e-title e-placeholder">&lt;제목은 출시 후 기재&gt;</span>`;
       const inner = `<span class="e-year">${e.date}</span>${displayTitle}${badge}`;
       return `<div class="${cls}">${inner}</div>`;
