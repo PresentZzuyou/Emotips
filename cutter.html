@@ -979,5 +979,31 @@
   updateModeUI();
 })();
 </script>
+<style>
+.scroll-top-btn {
+  position: fixed; right: 20px; bottom: 24px; z-index: 200;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; border: 1.5px solid #e8e8ee;
+  box-shadow: 0 2px 12px rgba(0,0,0,.10);
+  color: #666; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .2s, background .2s, color .2s;
+}
+.scroll-top-btn.visible { opacity: 1; pointer-events: auto; }
+.scroll-top-btn:hover { background: #0b8bff; border-color: #0b8bff; color: #fff; }
+@media print { .scroll-top-btn { display: none !important; } }
+</style>
+<button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="맨 위로">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+<script>
+(function () {
+  var b = document.getElementById('scrollTopBtn');
+  function t() { b.classList.toggle('visible', window.scrollY > 300); }
+  window.addEventListener('scroll', t, { passive: true });
+  b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  t();
+})();
+</script>
 </body>
 </html>
