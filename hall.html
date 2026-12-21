@@ -37,8 +37,8 @@ body {
 
 /* 맨 위로 버튼 */
 .scroll-top {
-  position: fixed; bottom: 28px; right: 20px; z-index: 200;
-  width: 40px; height: 40px; border-radius: 50%;
+  position: fixed; bottom: 84px; right: 20px; z-index: 200;
+  width: 44px; height: 44px; border-radius: 50%;
   background: rgba(10,8,0,.85); border: 1.5px solid rgba(201,146,10,.5);
   color: var(--gold2); cursor: pointer;
   display: flex; align-items: center; justify-content: center;
@@ -48,6 +48,15 @@ body {
 }
 .scroll-top.visible { opacity: 1; pointer-events: auto; }
 .scroll-top:hover { background: var(--gold); border-color: var(--gold); color: #000; }
+.fab-home-br {
+  position: fixed; bottom: 28px; right: 20px; z-index: 200;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(10,8,0,.85); border: 1.5px solid rgba(201,146,10,.5);
+  color: var(--gold2); text-decoration: none;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(6px); transition: background .18s;
+}
+.fab-home-br:hover { background: var(--gold); border-color: var(--gold); color: #000; }
 .fab-home {
   width: 34px; height: 34px; border-radius: 50%;
   background: rgba(201,146,10,.08); border: 1px solid rgba(201,146,10,.4);
@@ -304,13 +313,9 @@ body {
   </div>
 </div>
 
+<a href="index.html" class="fab-home-br" aria-label="홈으로"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
 <button class="scroll-top" id="scrollTop" aria-label="맨 위로" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="18 15 12 9 6 15"/>
-  </svg>
-</button>
-<button class="scroll-top" id="scrollTop" aria-label="맨 위로" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
     <polyline points="18 15 12 9 6 15"/>
   </svg>
 </button>

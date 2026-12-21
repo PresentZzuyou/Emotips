@@ -867,8 +867,31 @@ goTo('start');
 </script>
 
 <!-- 플로팅 홈 버튼 -->
-<a href="index.html" style="position:fixed;bottom:20px;right:20px;width:44px;height:44px;background:#fff;border:1.5px solid #e8e8ee;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#888;box-shadow:0 2px 12px rgba(0,0,0,0.10);transition:all 0.2s;z-index:200;text-decoration:none;" title="홈으로" onmouseover="this.style.background='#0b8bff';this.style.color='#fff'" onmouseout="this.style.background='#fff';this.style.color='#888'">
+<a href="index.html" style="position:fixed;bottom:24px;right:20px;width:44px;height:44px;background:#fff;border:1.5px solid #e8e8ee;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#888;box-shadow:0 2px 12px rgba(0,0,0,0.10);transition:all 0.2s;z-index:200;text-decoration:none;" title="홈으로" onmouseover="this.style.background='#0b8bff';this.style.color='#fff'" onmouseout="this.style.background='#fff';this.style.color='#888'">
   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
 </a>
+<style>
+.bot-top-btn {
+  position: fixed; right: 20px; bottom: 80px; z-index: 200;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; border: 1.5px solid #e8e8ee;
+  box-shadow: 0 2px 12px rgba(0,0,0,.10);
+  color: #666; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .2s, background .2s, color .2s;
+}
+.bot-top-btn.visible { opacity: 1; pointer-events: auto; }
+.bot-top-btn:hover { background: #0b8bff; border-color: #0b8bff; color: #fff; }
+</style>
+<button type="button" class="bot-top-btn" id="botTopBtn" aria-label="맨 위로"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
+<script>
+(function () {
+  var box = document.getElementById('chatMessages'), b = document.getElementById('botTopBtn');
+  function t() { b.classList.toggle('visible', box.scrollTop > 200); }
+  box.addEventListener('scroll', t, { passive: true });
+  b.addEventListener('click', function () { box.scrollTo({ top: 0, behavior: 'smooth' }); });
+  t();
+})();
+</script>
 </body>
 </html>
