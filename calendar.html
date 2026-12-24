@@ -69,7 +69,14 @@ body {
 }
 
 /* 히어로 */
-.ref-note { font-size: 13.0px; font-weight: 600; color: var(--sub); text-align: center; margin-bottom: 12px; }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 16px; }
+.pc-mark {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--lblue); color: var(--blue-text);
+  font-size: 13.0px; font-weight: 600;
+  padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+}
+.ref-note { font-size: 13.0px; font-weight: 600; color: var(--sub); white-space: nowrap; }
 .hero {
   background: var(--yellow);
   border-radius: 20px;
@@ -86,8 +93,8 @@ body {
   background: var(--blue);
   color: #fff;
   font-weight: 700;
-  font-size: 15.0px;
-  padding: 12px 22px;
+  font-size: 13.0px;
+  padding: 8px 16px;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -164,8 +171,6 @@ td.season-cell { padding: 14px 8px 16px; background: #fff; }
   overflow: hidden;
 }
 
-.cal-note { margin-top: 12px; font-size: 13.0px; color: var(--sub); font-weight: 400; line-height: 1.6; word-break: keep-all; }
-
 /* 모바일 월 카드 */
 .m-view { display: none; }
 .month-nav {
@@ -221,7 +226,7 @@ td.season-cell { padding: 14px 8px 16px; background: #fff; }
 .m-tags .season-bar { height: 26px; }
 
 /* 준비 기간 섹션 */
-.prep { margin-top: 44px; }
+.prep { margin: 32px 0 44px; }
 .prep-title { font-size: 22px; font-weight: 700; letter-spacing: -0.6px; margin-bottom: 6px; word-break: keep-all; }
 .prep-title span { color: var(--blue); }
 .prep-desc { font-size: 14.0px; color: var(--sub); line-height: 1.7; font-weight: 400; word-break: keep-all; margin-bottom: 18px; }
@@ -283,6 +288,8 @@ table.prep-tbl td:first-child { font-weight: 700; text-align: left; }
 .dot.s1 { background: #b9dcff; } .dot.s2 { background: #5aaeff; } .dot.s3 { background: #0a6bc9; }
 .hl { color: var(--blue-text); font-weight: 700; }
 
+.deadline { margin-top: 44px; }
+.deadline .sub-title { margin-top: 0; }
 .sub-title { font-size: 17px; font-weight: 600; margin: 30px 0 10px; letter-spacing: -0.3px; }
 .deadline-note { margin-top: 10px; font-size: 13.0px; color: var(--sub); font-weight: 400; line-height: 1.6; word-break: keep-all; }
 
@@ -298,7 +305,7 @@ table.prep-tbl td:first-child { font-weight: 700; text-align: left; }
 .fab-home:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
 
 @media (max-width: 899px) {
-  .cal-scroll, .cal-note.pc-only { display: none; }
+  .cal-scroll { display: none; }
   .m-view { display: block; }
 }
 
@@ -309,8 +316,7 @@ table.prep-tbl td:first-child { font-weight: 700; text-align: left; }
   .page { padding: 16px 16px 72px; }
   .hero { flex-direction: column; align-items: flex-start; padding: 20px 18px; border-radius: 16px; gap: 14px; }
   .hero h1 { font-size: 6.2vw; letter-spacing: -0.6px; }
-  .hero-pill { font-size: 13.0px; padding: 9px 16px; }
-  .prep { margin-top: 34px; }
+  .prep { margin: 26px 0 34px; }
   .prep-title { font-size: 22px; }
   .prep-desc { font-size: 13.0px; }
   .prep-card { padding: 16px 14px; }
@@ -365,25 +371,17 @@ table.cal th.mh { background: #f6faff; }
 </header>
 
 <main class="page">
-  <p class="ref-note">※ 참고용으로만 봐주세요</p>
   <section class="hero">
     <div>
       <div class="hero-sub">이모팁스 · 한 장으로 보는 1년 마케팅 일정</div>
       <h1>2027 이모티콘 마케팅 캘린더</h1>
+      <div class="hero-meta">
+        <span class="hero-pill">@emotips_official</span>
+        <span class="pc-mark"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>PC 사용 권장</span>
+        <span class="ref-note">※ 참고용으로만 봐주세요</span>
+      </div>
     </div>
-    <div class="hero-pill">@emotips_official</div>
   </section>
-
-  <!-- PC: 표 -->
-  <div class="cal-scroll"><table class="cal" id="calTable"></table></div>
-
-  <!-- 모바일: 월별 카드 -->
-  <div class="m-view">
-    <nav class="month-nav" id="monthNav"></nav>
-    <div id="monthCards"></div>
-  </div>
-
-  <p class="cal-note">기준: 우주항공청 2027년 월력요항 · 선거일·임시공휴일, 수능 날짜는 미발표로 추후 확인 필요</p>
 
   <!-- 준비 기간 -->
   <section class="prep">
@@ -418,7 +416,19 @@ table.cal th.mh { background: #f6faff; }
       </div>
       <div class="tl-total" style="margin-top:14px">2주 + 1개월 + 약 1.5개월 = <span class="hl">약 3개월</span></div>
     </div>
+  </section>
 
+  <!-- PC: 표 -->
+  <div class="cal-scroll"><table class="cal" id="calTable"></table></div>
+
+  <!-- 모바일: 월별 카드 -->
+  <div class="m-view">
+    <nav class="month-nav" id="monthNav"></nav>
+    <div id="monthCards"></div>
+  </div>
+
+  <!-- 시즌별 제안 시작 시점 -->
+  <section class="deadline">
     <h3 class="sub-title">시즌별 제안 시작 시점 (출시일 기준 3개월 전)</h3>
     <div class="tbl-wrap">
       <table class="prep-tbl">
