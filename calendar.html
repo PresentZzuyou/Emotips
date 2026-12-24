@@ -226,7 +226,7 @@ td.season-cell { padding: 14px 8px 16px; background: #fff; }
 .m-tags .season-bar { height: 26px; }
 
 /* 준비 기간 섹션 */
-.prep { margin: 32px 0 44px; }
+.prep { margin: 6px 0 44px; }
 .prep-title { font-size: 22px; font-weight: 700; letter-spacing: -0.6px; margin-bottom: 6px; word-break: keep-all; }
 .prep-title span { color: var(--blue); }
 .prep-desc { font-size: 14.0px; color: var(--sub); line-height: 1.7; font-weight: 400; word-break: keep-all; margin-bottom: 18px; }
@@ -316,7 +316,7 @@ table.prep-tbl td:first-child { font-weight: 700; text-align: left; }
   .page { padding: 16px 16px 72px; }
   .hero { flex-direction: column; align-items: flex-start; padding: 20px 18px; border-radius: 16px; gap: 14px; }
   .hero h1 { font-size: 6.2vw; letter-spacing: -0.6px; }
-  .prep { margin: 26px 0 34px; }
+  .prep { margin: 4px 0 34px; }
   .prep-title { font-size: 22px; }
   .prep-desc { font-size: 13.0px; }
   .prep-card { padding: 16px 14px; }
@@ -371,18 +371,6 @@ table.cal th.mh { background: #f6faff; }
 </header>
 
 <main class="page">
-  <section class="hero">
-    <div>
-      <div class="hero-sub">이모팁스 · 한 장으로 보는 1년 마케팅 일정</div>
-      <h1>2027 이모티콘 마케팅 캘린더</h1>
-      <div class="hero-meta">
-        <span class="hero-pill">@emotips_official</span>
-        <span class="pc-mark"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>PC 사용 권장</span>
-        <span class="ref-note">※ 참고용으로만 봐주세요</span>
-      </div>
-    </div>
-  </section>
-
   <!-- 준비 기간 -->
   <section class="prep">
     <h2 class="prep-title">시즌 이모티콘은 <span>최소 3개월 전</span>부터!</h2>
@@ -415,6 +403,18 @@ table.cal th.mh { background: #f6faff; }
         </table>
       </div>
       <div class="tl-total" style="margin-top:14px">2주 + 1개월 + 약 1.5개월 = <span class="hl">약 3개월</span></div>
+    </div>
+  </section>
+
+  <section class="hero">
+    <div>
+      <div class="hero-sub">한 장으로 보는 1년 마케팅 일정</div>
+      <h1>2027 이모티콘 마케팅 캘린더</h1>
+      <div class="hero-meta">
+        <span class="hero-pill">@emotips_official</span>
+        <span class="pc-mark"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>PC 사용 권장</span>
+        <span class="ref-note">※ 참고용으로만 봐주세요</span>
+      </div>
     </div>
   </section>
 
@@ -532,7 +532,7 @@ const DEADLINES = [
 ];
 
 const listHtml = (items, mainCls, subCls, bullet) =>
-  items.map(t => t[0] === '*'
+  items.map(t => t.replace('~', '~<wbr>')).map(t => t[0] === '*'
     ? `<span class="${mainCls}">${t.slice(1)}</span>`
     : `<span class="${subCls}">${t}</span>`).join('');
 
