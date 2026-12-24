@@ -236,6 +236,16 @@ body {
 .e-title { font-size: 14px; font-weight: 400; color: #5c3a10; line-height: 1.3; text-align: center; flex: 1; word-break: keep-all; overflow-wrap: break-word; }
 .entry.live .e-title { color: #5c3a10; }
 .md-pick { display: inline-block; margin-right: 5px; padding: 2px 5px; border-radius: 4px; background: #a86b68; color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.free-mon {
+  display: inline-block; margin-right: 5px; padding: 2px 6px; border-radius: 4px;
+  background: repeating-linear-gradient(135deg, #ff2d55 0, #ff7a00 5px, #e0a800 10px, #12b04a 15px, #0a8bff 20px, #7a3cff 25px, #ff2d9b 30px, #ff2d55 35px) 0 0 / 49.5px 100%; /* 49.5 = 35 × √2 (이음새 없이 반복) */
+  color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap;
+  text-shadow: 0 0 2px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.45);
+  box-shadow: 0 0 8px rgba(255,45,155,.45), 0 0 12px rgba(10,139,255,.3);
+  animation: rainbow 4s linear infinite;
+}
+@keyframes rainbow { to { background-position: 49.5px 0; } }
+@media (prefers-reduced-motion: reduce) { .free-mon { animation: none; } }
 .e-creator { display: none; }
 .e-live {
   position: absolute; right: 14px;
@@ -356,7 +366,7 @@ const EMOTICONS = [
   { title: '좡이님',                          date: '10.29', year: '2026', shopUrl: '' },
   { title: '싸움은 기ㅅㅐ!!!!!!',             date: '11.26', year: '2026', shopUrl: '', mdPick: true },
   { title: '소담소담 브런치',                 date: '11.29', year: '2026', shopUrl: '' },
-  { title: '물개, 드러눌개',                  date: '12.03', year: '2026', shopUrl: '', mdPick: true },
+  { title: '물개, 드러눌개',                  date: '12.03', year: '2026', shopUrl: '', freeMon: true, mdPick: true },
   { title: '맹꽁이님',                        date: '12.03', year: '2026', shopUrl: '' },
   { title: '계란말이 케첩 낙서',             date: '12.10', year: '2026', shopUrl: '' },
   { title: '수리님',                          date: '12.10', year: '2026', shopUrl: '' },
@@ -379,7 +389,7 @@ function render(filter) {
         ? `<a class="e-live" href="${e.shopUrl}" target="_blank" rel="noreferrer">보러가기</a>`
         : '';
       const displayTitle = e.title
-        ? `<span class="e-title">${e.mdPick ? '<span class="md-pick">MD</span>' : ''}&lt;${e.title}&#8288;&gt;</span>`
+        ? `<span class="e-title">${e.freeMon ? '<span class="free-mon">월무</span>' : ''}${e.mdPick ? '<span class="md-pick">MD</span>' : ''}&lt;${e.title}&#8288;&gt;</span>`
         : `<span class="e-title e-placeholder">&lt;제목은 출시 후 기재&gt;</span>`;
       const inner = `<span class="e-year">${e.date}</span>${displayTitle}${badge}`;
       return `<div class="${cls}">${inner}</div>`;
