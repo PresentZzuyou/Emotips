@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 마케팅 캘린더 - 이모팁스</title>
+<meta property="og:title" content="2027 마케팅 캘린더">
+<meta property="og:description" content="한 장으로 보는 2027 이모티콘 마케팅 일정과 시즌 이모티콘 준비 기간">
+<meta property="og:type" content="website">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue: #0b8bff;
+  --blue-text: #0a6bc9;
+  --yellow: #faff32;
+  --dark: #231815;
+  --green: #00a969;
+  --lblue: #e3efff;
+  --chip: #dbeaff;
+  --border: #e8e8ee;
+  --sub: #666;
+  --muted: #666;
+}
+
+body {
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background: #fff;
+  color: var(--dark);
+  min-height: 100vh;
+}
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+}
+.home-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--dark);
+  text-decoration: none;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.top-title {
+  flex: 1;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.page {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 22px 20px 80px;
+}
+
+/* 히어로 */
+.ref-note { font-size: 13.0px; font-weight: 600; color: var(--sub); text-align: center; margin-bottom: 12px; }
+.hero {
+  background: var(--yellow);
+  border-radius: 20px;
+  padding: 26px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.hero-sub { font-size: 13.0px; font-weight: 400; margin-bottom: 6px; word-break: keep-all; }
+.hero h1 { white-space: nowrap; font-size: 38.0px; line-height: 1.15; font-weight: 700; letter-spacing: -1.2px; word-break: keep-all; }
+.hero-pill {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15.0px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* 캘린더 표 (PC) */
+.cal-scroll {
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  overflow-x: auto;
+  background: #fff;
+}
+table.cal {
+  width: 100%;
+  min-width: 1180px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+table.cal th.rh, table.cal th.corner {
+  width: 96px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+  font-size: 15.0px;
+  line-height: 1.3;
+  text-align: center;
+  padding: 10px 6px;
+  border-bottom: 1.5px solid rgba(255,255,255,.55);
+}
+table.cal tr:last-child th.rh { border-bottom: none; }
+table.cal th.corner { font-size: 14.0px; }
+table.cal th.mh {
+  background: var(--lblue);
+  font-size: 22px;
+  font-weight: 700;
+  padding: 13px 4px;
+  border-left: 1px solid #fff;
+}
+table.cal td {
+  vertical-align: top;
+  padding: 11px 8px;
+  border-left: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 13.0px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+table.cal tr:last-child td { border-bottom: none; }
+td.theme-cell { text-align: center; padding: 12px 4px; }
+.theme-t { font-size: 13.0px; font-weight: 600; margin-bottom: 8px; }
+.theme-e { font-size: 38.0px; line-height: 1.1; }
+.kw { color: var(--blue-text); font-weight: 600; font-size: 13.0px; line-height: 1.75; }
+.h-main, .a-main { font-weight: 600; }
+.h-main::before { content: "●"; color: var(--blue); font-size: 13.0px; margin-right: 5px; vertical-align: 2px; }
+.h-sub, .a-sub, .none { color: var(--muted); }
+.h-sub, .a-sub { display: block; }
+.h-main, .a-main { display: block; margin-top: 3px; }
+.h-main:first-child, .a-main:first-child { margin-top: 0; }
+.h-sub { margin-top: 2px; }
+td.season-cell { padding: 14px 8px 16px; background: #fff; }
+.season-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 26px;
+  gap: 9px 6px;
+}
+.season-bar {
+  background: var(--chip);
+  border-radius: 999px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13.0px; font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  padding: 0 6px;
+  overflow: hidden;
+}
+
+.cal-note { margin-top: 12px; font-size: 13.0px; color: var(--sub); font-weight: 400; line-height: 1.6; word-break: keep-all; }
+
+/* 모바일 월 카드 */
+.m-view { display: none; }
+.month-nav {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.month-nav a {
+  text-align: center;
+  background: var(--lblue);
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 13.0px;
+  font-weight: 700;
+  padding: 9px 0;
+  border-radius: 10px;
+}
+.m-card {
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  background: #fff;
+  scroll-margin-top: 76px;
+}
+.m-head {
+  background: var(--lblue);
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+}
+.m-month { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+.m-theme { flex: 1; font-size: 14.0px; font-weight: 700; word-break: keep-all; }
+.m-emoji { font-size: 28px; line-height: 1; }
+.m-body { padding: 4px 16px 14px; }
+.m-sec { padding: 11px 0; border-bottom: 1px solid var(--border); }
+.m-sec:last-child { border-bottom: none; padding-bottom: 0; }
+.m-lbl {
+  display: inline-block;
+  background: var(--blue);
+  color: #fff;
+  font-size: 13.0px; font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.m-sec .kw { font-size: 13.0px; }
+.m-sec .kw span { display: inline-block; margin-right: 8px; }
+.m-sec .h-main, .m-sec .a-main { font-size: 13.0px; line-height: 1.55; }
+.m-sec .h-sub, .m-sec .a-sub { font-size: 13.0px; line-height: 1.55; }
+.m-sec .none { font-size: 13.0px; }
+.m-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.m-tags .season-bar { height: 26px; }
+
+/* 준비 기간 섹션 */
+.prep { margin-top: 44px; }
+.prep-title { font-size: 22px; font-weight: 700; letter-spacing: -0.6px; margin-bottom: 6px; word-break: keep-all; }
+.prep-title span { color: var(--blue); }
+.prep-desc { font-size: 14.0px; color: var(--sub); line-height: 1.7; font-weight: 400; word-break: keep-all; margin-bottom: 18px; }
+.prep-card {
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  background: #fff;
+}
+.tl-top {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  font-size: 13.0px; font-weight: 700; margin-bottom: 8px;
+  gap: 8px;
+}
+.tl-top .start { color: var(--blue-text); }
+.tl-top .end { color: var(--dark); text-align: right; }
+.tl-bar { display: flex; height: 46px; border-radius: 12px; overflow: hidden; }
+.tl-seg { display: flex; align-items: center; justify-content: center; font-size: 13.0px; font-weight: 700; white-space: nowrap; }
+.tl-seg + .tl-seg { border-left: 2px solid #fff; }
+.tl-seg.s1 { flex: 2; background: #b9dcff; color: var(--dark); }
+.tl-seg.s2 { flex: 4; background: #5aaeff; color: #fff; }
+.tl-seg.s3 { flex: 6; background: #0a6bc9; color: #fff; }
+.tl-names { display: flex; margin-top: 8px; }
+.tl-names div { font-size: 13.0px; font-weight: 400; line-height: 1.4; text-align: center; padding: 0 3px; word-break: keep-all; color: var(--sub); }
+.tl-names .n1 { flex: 2; }
+.tl-names .n2 { flex: 4; }
+.tl-names .n3 { flex: 6; }
+.tl-total {
+  margin-top: 16px;
+  background: var(--yellow);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14.0px; font-weight: 700; line-height: 1.55;
+  text-align: center; word-break: keep-all;
+}
+
+.tbl-wrap { overflow-x: auto; margin-top: 22px; border: 1.5px solid var(--border); border-radius: 14px; }
+table.prep-tbl { width: 100%; border-collapse: collapse; }
+@media (max-width: 760px) {
+  table.prep-tbl th, table.prep-tbl td { padding: 10px 6px; font-size: 13.0px; }
+  .tbl-wrap { margin-top: 16px; }
+}
+table.prep-tbl th {
+  background: var(--lblue);
+  font-size: 13.0px; font-weight: 700;
+  padding: 11px 12px;
+  text-align: center;
+}
+table.prep-tbl td {
+  padding: 11px 12px;
+  font-size: 13.0px; line-height: 1.5;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-weight: 400;
+  word-break: keep-all;
+}
+table.prep-tbl td:first-child { font-weight: 700; text-align: left; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; }
+.dot.s1 { background: #b9dcff; } .dot.s2 { background: #5aaeff; } .dot.s3 { background: #0a6bc9; }
+.hl { color: var(--blue-text); font-weight: 700; }
+
+.sub-title { font-size: 17px; font-weight: 600; margin: 30px 0 10px; letter-spacing: -0.3px; }
+.deadline-note { margin-top: 10px; font-size: 13.0px; color: var(--sub); font-weight: 400; line-height: 1.6; word-break: keep-all; }
+
+.fab-home {
+  position: fixed; bottom: 24px; right: 20px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; border: 1.5px solid var(--border);
+  box-shadow: 0 2px 12px rgba(0,0,0,.10);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--sub); text-decoration: none; z-index: 200;
+  transition: all .2s;
+}
+.fab-home:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+@media (max-width: 899px) {
+  .cal-scroll, .cal-note.pc-only { display: none; }
+  .m-view { display: block; }
+}
+
+@media (max-width: 760px) {
+  .top-bar { padding: 10px 14px; }
+  .home-btn { width: 34px; height: 34px; }
+  .top-title { font-size: 17px; }
+  .page { padding: 16px 16px 72px; }
+  .hero { flex-direction: column; align-items: flex-start; padding: 20px 18px; border-radius: 16px; gap: 14px; }
+  .hero h1 { font-size: 6.2vw; letter-spacing: -0.6px; }
+  .hero-pill { font-size: 13.0px; padding: 9px 16px; }
+  .prep { margin-top: 34px; }
+  .prep-title { font-size: 22px; }
+  .prep-desc { font-size: 13.0px; }
+  .prep-card { padding: 16px 14px; }
+  .tl-seg { font-size: 13.0px; }
+  .tl-names div { font-size: 13.0px; }
+  .tl-total { font-size: 13.0px; }
+}
+
+/* 입체감 카드 스타일 (홈 카드와 통일) */
+.hero, .cal-scroll, .m-card, .prep-card, .tbl-wrap {
+  background: #fff;
+  border: 1px solid #eef0f6;
+  box-shadow: 0 1px 2px rgba(35,24,21,.04),
+              0 6px 14px rgba(35,24,21,.06),
+              0 14px 30px rgba(11,139,255,.12);
+}
+.hero { border-radius: 22px; }
+.cal-scroll, .m-card, .prep-card { border-radius: 20px; }
+.tbl-wrap { border-radius: 16px; box-shadow: 0 1px 2px rgba(35,24,21,.04), 0 6px 14px rgba(35,24,21,.06); }
+.m-card { margin-bottom: 18px; }
+table.cal th.rh, table.cal th.corner { background: var(--lblue); color: var(--blue-text); border-bottom: 1px solid #fff; }
+table.cal th.mh { background: #f6faff; }
+.month-nav { gap: 8px; }
+.month-nav a {
+  background: #fff;
+  border: 1px solid #eef0f6;
+  box-shadow: 0 1px 2px rgba(35,24,21,.04), 0 4px 10px rgba(35,24,21,.07), 0 8px 16px rgba(11,139,255,.10);
+  border-radius: 12px;
+  padding: 10px 0;
+}
+.month-nav a:active { box-shadow: inset 0 2px 4px rgba(35,24,21,.10); }
+.m-head { background: var(--blue); color: #fff; }
+.m-head .m-month, .m-head .m-theme { color: #fff; }
+
+  /* 본문 기본 굵기 300 */
+  body { font-weight: 400; }
+  .hero-sub { color: #666; }
+  button, .btn, a.e-live, .action-link, .export-jpg-btn, .btn-nav, .guide-card-link, .card-arrow span, .badge-soon { font-weight: 600 !important; }
+  .empty-board { font-weight: 400 !important; }
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <a class="home-btn" href="index.html" aria-label="홈으로">
+    <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+      <polyline points="9 22 9 12 15 12 15 22"/>
+    </svg>
+  </a>
+  <div class="top-title">2027 마케팅 캘린더</div>
+  <span class="home-btn" aria-hidden="true" style="opacity:0; pointer-events:none;"></span>
+</header>
+
+<main class="page">
+  <p class="ref-note">※ 참고용으로만 봐주세요</p>
+  <section class="hero">
+    <div>
+      <div class="hero-sub">이모팁스 · 한 장으로 보는 1년 마케팅 일정</div>
+      <h1>2027 이모티콘 마케팅 캘린더</h1>
+    </div>
+    <div class="hero-pill">@emotips_official</div>
+  </section>
+
+  <!-- PC: 표 -->
+  <div class="cal-scroll"><table class="cal" id="calTable"></table></div>
+
+  <!-- 모바일: 월별 카드 -->
+  <div class="m-view">
+    <nav class="month-nav" id="monthNav"></nav>
+    <div id="monthCards"></div>
+  </div>
+
+  <p class="cal-note">기준: 우주항공청 2027년 월력요항 · 선거일·임시공휴일, 수능 날짜는 미발표로 추후 확인 필요</p>
+
+  <!-- 준비 기간 -->
+  <section class="prep">
+    <h2 class="prep-title">시즌 이모티콘은 <span>최소 3개월 전</span>부터!</h2>
+    <p class="prep-desc">제안부터 출시까지 시간이 꽤 걸려요. 시즌 이모티콘은 출시를 원하는 시점보다 최소 3개월 전에 제안을 시작해야 합니다.</p>
+
+    <div class="prep-card">
+      <div class="tl-top">
+        <div class="start">▶ 제안 시작 (D-3개월)</div>
+        <div class="end">🚀 출시</div>
+      </div>
+      <div class="tl-bar">
+        <div class="tl-seg s1">2주</div>
+        <div class="tl-seg s2">1개월</div>
+        <div class="tl-seg s3">약 1.5개월</div>
+      </div>
+      <div class="tl-names">
+        <div class="n1">제안→<br>심사결과</div>
+        <div class="n2">최종 파일 등록</div>
+        <div class="n3">출시 대기</div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="prep-tbl">
+          <thead><tr><th>단계</th><th>소요 기간</th></tr></thead>
+          <tbody>
+            <tr><td><span class="dot s1"></span>제안 → 심사 결과</td><td>2주</td></tr>
+            <tr><td><span class="dot s2"></span>최종 파일 등록</td><td>1개월</td></tr>
+            <tr><td><span class="dot s3"></span>출시 대기</td><td>약 1.5개월</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tl-total" style="margin-top:14px">2주 + 1개월 + 약 1.5개월 = <span class="hl">약 3개월</span></div>
+    </div>
+
+    <h3 class="sub-title">시즌별 제안 시작 시점 (출시일 기준 3개월 전)</h3>
+    <div class="tbl-wrap">
+      <table class="prep-tbl">
+        <thead><tr><th>시즌</th><th>출시 목표</th><th>늦어도 제안 시작</th></tr></thead>
+        <tbody id="deadlineBody"></tbody>
+      </table>
+    </div>
+    <p class="deadline-note">※ 기간은 대략적인 기준이며, 심사·등록 상황에 따라 달라질 수 있어요. 여유 있게 준비하는 것을 추천합니다.</p>
+  </section>
+</main>
+
+<a href="index.html" class="fab-home" aria-label="홈으로">
+  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+    <polyline points="9 22 9 12 15 12 15 22"/>
+  </svg>
+</a>
+
+<script>
+// 항목 앞 '*' = 강조(공휴일은 ● 표시), 없으면 보조 텍스트
+const MONTHS = [
+  { theme: '붉은 양의 해', emoji: '🐑',
+    kw: ['새해인사','정미년','신년운세','다이어리'],
+    hol: ['*1/1(금) 신정','1/1~3 연휴'],
+    ann: ['*1/1(금) 새해 첫날','1/14(목) 다이어리데이'] },
+  { theme: '설날 · 발렌타인', emoji: '🧧',
+    kw: ['설날','세뱃돈','발렌타인','초콜릿'],
+    hol: ['*2/6(토)~9(화) 설 연휴','2/9(화) 대체공휴일','2/27(토)~3/1 연휴'],
+    ann: ['2/4(목) 입춘','*2/7(일) 설날','*2/14(일) 발렌타인데이','*2/21(일) 정월대보름'] },
+  { theme: '새 학기', emoji: '🎒',
+    kw: ['입학','개학','화이트데이','꽃샘추위'],
+    hol: ['*3/1(월) 삼일절'],
+    ann: ['*3/2(화) 개학·입학','3/3(수) 삼겹살데이','*3/14(일) 화이트데이','*3/20(토) 세계 행복의 날','3/21(일) 춘분'] },
+  { theme: '벚꽃 시즌', emoji: '🌸',
+    kw: ['벚꽃','피크닉','만우절','봄나들이'],
+    hol: [],
+    ann: ['*4/1(목) 만우절','4/5(월) 식목일','4/14(수) 블랙데이','4/22(목) 지구의 날','4/23(금) 세계 책의 날'] },
+  { theme: '가정의 달', emoji: '🌹',
+    kw: ['어린이날','어버이날','스승의날','감사인사'],
+    hol: ['*5/1(토) 노동절','5/3(월) 대체공휴일','*5/5(수) 어린이날','*5/13(목) 부처님오신날'],
+    ann: ['*5/5(수) 어린이날','*5/8(토) 어버이날','5/14(금) 로즈데이','*5/15(토) 스승의 날','5/17(월) 성년의 날','5/21(금) 부부의 날'] },
+  { theme: '초여름 · 장마', emoji: '☂️',
+    kw: ['단오','장마','여름시작','여자월드컵'],
+    hol: ['*6/6(일) 현충일','대체공휴일 없음'],
+    ann: ['6/5(토) 세계 환경의 날','*6/9(수) 단오','6/21(월) 하지','6/25(금) 6·25'] },
+  { theme: '여름 휴가', emoji: '🏖️',
+    kw: ['휴가','바캉스','복날','방학'],
+    hol: ['*7/17(토) 제헌절','7/19(월) 대체공휴일'],
+    ann: ['*7/20(화) 복날(초)','*7/30(금) 복날(중)'] },
+  { theme: '한여름', emoji: '🍉',
+    kw: ['폭염','말복','광복절','여름끝'],
+    hol: ['*8/15(일) 광복절','8/16(월) 대체공휴일'],
+    ann: ['8/8(일) 입추','*8/8(일) 칠석','*8/8(일) 세계 고양이의 날','*8/9(월) 복날(말)','*8/26(목) 세계 개의 날'] },
+  { theme: '추석', emoji: '🌕',
+    kw: ['추석','한가위','송편','가을'],
+    hol: ['*9/14(화)~16(목) 추석 연휴'],
+    ann: ['*9/15(수) 추석','9/23(목) 추분'] },
+  { theme: '가을 · 핼러윈', emoji: '🎃',
+    kw: ['단풍','핼러윈','가을연휴','한글날'],
+    hol: ['*10/3(일) 개천절','10/4(월) 대체공휴일','*10/9(토) 한글날','10/11(월) 대체공휴일'],
+    ann: ['10/2(토) 노인의 날','*10/4(월) 세계 동물의 날','*10/31(일) 핼러윈'] },
+  { theme: '수능 · 빼빼로데이', emoji: '🍫',
+    kw: ['수능응원','빼빼로데이','블프','김장'],
+    hol: [],
+    ann: ['11/7(일) 입동','*11/11(목) 빼빼로데이','*수능 (날짜 미정)','11/22(월) 김치의 날','11/26(금) 블랙프라이데이'] },
+  { theme: '크리스마스 · 연말', emoji: '🎄',
+    kw: ['크리스마스','연말인사','송년회','동지'],
+    hol: ['*12/25(토) 성탄절','12/27(월) 대체공휴일'],
+    ann: ['*12/22(수) 동지','*12/24(금) 크리스마스이브','*12/25(토) 크리스마스','*12/31(금) 송년'] },
+];
+
+// from~to 월, row 줄 번호
+const SEASONS = [
+  { name: '겨울방학',        from: 1,  to: 2,  row: 1 },
+  { name: '졸업·입학',       from: 3,  to: 3,  row: 1 },
+  { name: '봄나들이·벚꽃',   from: 4,  to: 5,  row: 1 },
+  { name: '장마',            from: 6,  to: 7,  row: 1 },
+  { name: '여름방학·휴가',   from: 7,  to: 8,  row: 2 },
+  { name: '단풍·가을 축제',  from: 9,  to: 11, row: 2 },
+  { name: '수능',            from: 11, to: 11, row: 3 },
+  { name: '연말·겨울방학',   from: 12, to: 12, row: 3 },
+  { name: '설 시즌',         from: 2,  to: 2,  row: 4 },
+  { name: '감사 시즌',       from: 5,  to: 5,  row: 4 },
+  { name: '추석 시즌',       from: 9,  to: 9,  row: 4 },
+  { name: '크리스마스 시즌', from: 11, to: 12, row: 4 },
+];
+
+// 출시일 − 3개월
+const DEADLINES = [
+  ['새해 · 정미년',        '1/1',        '2026년 10월 초'],
+  ['설날',                 '2/7',        '2026년 11월 초'],
+  ['발렌타인데이',         '2/14',       '2026년 11월 중순'],
+  ['새 학기',              '3/2',        '2026년 12월 초'],
+  ['벚꽃 시즌',            '4/1',        '1월 초'],
+  ['가정의 달',            '5/5',        '2월 초'],
+  ['여름 휴가',            '7월 초',     '4월 초'],
+  ['추석',                 '9/15',       '6월 중순'],
+  ['핼러윈',               '10/31',      '7월 말'],
+  ['빼빼로데이 · 수능',    '11/11',      '8월 중순'],
+  ['크리스마스 · 연말',    '12/25',      '9월 하순'],
+];
+
+const listHtml = (items, mainCls, subCls, bullet) =>
+  items.map(t => t[0] === '*'
+    ? `<span class="${mainCls}">${t.slice(1)}</span>`
+    : `<span class="${subCls}">${t}</span>`).join('');
+
+function renderTable() {
+  const rows = [];
+  rows.push(`<thead><tr><th class="corner">2027</th>${MONTHS.map((_, i) => `<th class="mh">${i + 1}월</th>`).join('')}</tr></thead>`);
+  rows.push('<tbody>');
+  rows.push(`<tr><th class="rh">이달의<br>테마</th>${MONTHS.map(m => `<td class="theme-cell"><div class="theme-t">${m.theme}</div><div class="theme-e">${m.emoji}</div></td>`).join('')}</tr>`);
+  rows.push(`<tr><th class="rh">이달의<br>키워드</th>${MONTHS.map(m => `<td class="kw">${m.kw.map(k => `#${k}`).join('<br>')}</td>`).join('')}</tr>`);
+  rows.push(`<tr><th class="rh">공휴일</th>${MONTHS.map(m => `<td>${m.hol.length ? listHtml(m.hol, 'h-main', 'h-sub') : '<span class="none">공휴일 없음</span>'}</td>`).join('')}</tr>`);
+  rows.push(`<tr><th class="rh">기념일<br>· 절기</th>${MONTHS.map(m => `<td>${listHtml(m.ann, 'a-main', 'a-sub')}</td>`).join('')}</tr>`);
+  const bars = SEASONS.map(s => `<div class="season-bar" style="grid-column:${s.from} / ${s.to + 1};grid-row:${s.row}">${s.name}</div>`).join('');
+  rows.push(`<tr><th class="rh">시즌</th><td colspan="12" class="season-cell"><div class="season-grid">${bars}</div></td></tr>`);
+  rows.push('</tbody>');
+  document.getElementById('calTable').innerHTML = rows.join('');
+}
+
+function renderCards() {
+  document.getElementById('monthNav').innerHTML = MONTHS.map((_, i) => `<a href="#m${i + 1}">${i + 1}월</a>`).join('');
+  document.getElementById('monthCards').innerHTML = MONTHS.map((m, i) => {
+    const mo = i + 1;
+    const tags = SEASONS.filter(s => mo >= s.from && mo <= s.to).map(s => `<span class="season-bar">${s.name}</span>`).join('');
+    return `
+    <article class="m-card" id="m${mo}">
+      <div class="m-head"><div class="m-month">${mo}월</div><div class="m-theme">${m.theme}</div><div class="m-emoji">${m.emoji}</div></div>
+      <div class="m-body">
+        <div class="m-sec"><div class="m-lbl">이달의 키워드</div><div class="kw">${m.kw.map(k => `<span>#${k}</span>`).join('')}</div></div>
+        <div class="m-sec"><div class="m-lbl">공휴일</div><div>${m.hol.length ? listHtml(m.hol, 'h-main', 'h-sub') : '<span class="none">공휴일 없음</span>'}</div></div>
+        <div class="m-sec"><div class="m-lbl">기념일 · 절기</div><div>${listHtml(m.ann, 'a-main', 'a-sub')}</div></div>
+        ${tags ? `<div class="m-sec"><div class="m-lbl">시즌</div><div class="m-tags">${tags}</div></div>` : ''}
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function renderDeadlines() {
+  document.getElementById('deadlineBody').innerHTML = DEADLINES.map(d =>
+    `<tr><td>${d[0]}</td><td>${d[1]}</td><td class="hl">${d[2]}</td></tr>`).join('');
+}
+
+renderTable();
+renderCards();
+renderDeadlines();
+</script>
+<style>
+.scroll-top-btn {
+  position: fixed; right: 20px; bottom: 80px; z-index: 200;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; border: 1.5px solid #e8e8ee;
+  box-shadow: 0 2px 12px rgba(0,0,0,.10);
+  color: #666; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .2s, background .2s, color .2s;
+}
+.scroll-top-btn.visible { opacity: 1; pointer-events: auto; }
+.scroll-top-btn:hover { background: #0b8bff; border-color: #0b8bff; color: #fff; }
+@media print { .scroll-top-btn { display: none !important; } }
+</style>
+<button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="맨 위로">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+<script>
+(function () {
+  var b = document.getElementById('scrollTopBtn');
+  function t() { b.classList.toggle('visible', window.scrollY > 300); }
+  window.addEventListener('scroll', t, { passive: true });
+  b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  t();
+})();
+</script>
+</body>
+</html>
